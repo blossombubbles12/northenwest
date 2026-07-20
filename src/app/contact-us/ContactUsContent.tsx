@@ -21,13 +21,13 @@ const contactDetails = [
   {
     icon: MapPin,
     label: "Office",
-    value: "1420 Harbor Bay Pkwy, Suite 300, Alameda, CA 94502",
+    value: "Jl.Raden Patah No.120, Baloi Indah, Kec. Lubuk Baja, Kota Batam FZE 29444, Indonesia",
     href: undefined,
   },
   {
     icon: Clock,
     label: "Business Hours",
-    value: "Mon – Fri: 8am – 6pm PST",
+    value: "Mon – Fri: 8am – 6pm WIB",
     href: undefined,
   },
 ];
@@ -231,7 +231,7 @@ export default function ContactUsContent() {
       <div className="w-full h-80 bg-[#F8F5F0] border-t border-[#1B4332]/8 flex items-center justify-center">
         <div className="text-center">
           <MapPin size={36} className="text-[#C9A227]/30 mx-auto mb-4" strokeWidth={1} />
-          <p className="text-[#1B4332]/35 text-sm">Map coming soon — Alameda, CA 94502</p>
+          <p className="text-[#1B4332]/35 text-sm">Map coming soon — Batam, Indonesia</p>
         </div>
       </div>
     </main>

@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 
 // Helper to initialize the tables if they don't exist
 async function ensureTablesExist() {
+    if (!sql) return;
     try {
         // Projects table
         await sql`
@@ -66,6 +67,7 @@ export async function createProject(data: {
     completionDate: string;
     media: Array<{ url: string; type: "image" | "video"; publicId: string }>;
 }) {
+    if (!sql) return { success: false, error: "Database not configured" };
     await ensureTablesExist();
     try {
         const result = await sql`
@@ -84,6 +86,7 @@ export async function createProject(data: {
 
 // Get all projects
 export async function getProjects() {
+    if (!sql) return [];
     await ensureTablesExist();
     try {
         const projects = await sql`
@@ -108,6 +111,7 @@ export async function getProjects() {
 
 // Delete a project
 export async function deleteProject(id: string) {
+    if (!sql) return { success: false, error: "Database not configured" };
     await ensureTablesExist();
     try {
         await sql`
@@ -125,6 +129,7 @@ export async function deleteProject(id: string) {
 
 // Get project by ID
 export async function getProjectById(id: string) {
+    if (!sql) return null;
     await ensureTablesExist();
     try {
         const result = await sql`
@@ -157,6 +162,7 @@ export async function createInquiry(data: {
     name: string;
     email: string;
 }) {
+    if (!sql) return { success: true };
     await ensureTablesExist();
     try {
         const result = await sql`
@@ -173,6 +179,7 @@ export async function createInquiry(data: {
 
 // Get all products
 export async function getShopProducts() {
+    if (!sql) return [];
     await ensureTablesExist();
     try {
         const products = await sql`
@@ -193,6 +200,7 @@ export async function createProduct(data: {
     category: string;
     image: string;
 }) {
+    if (!sql) return { success: false, error: "Database not configured" };
     await ensureTablesExist();
     try {
         const result = await sql`
@@ -206,5 +214,3 @@ export async function createProduct(data: {
         return { success: false, error: "Failed to create product" };
     }
 }
-
-

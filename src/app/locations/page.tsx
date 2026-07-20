@@ -2,9 +2,9 @@ import { generatePageMeta } from "@/lib/seo";
 import LocationsContent from "./LocationsContent";
 
 export const metadata = generatePageMeta({
-  title: "Global Offices",
+  title: "Our Offices",
   description:
-    "Northwest Capital serves clients from offices across North America, Europe, the Middle East, Asia Pacific, and Latin America. Find your nearest office.",
+    "Northwest Capital serves clients from our headquarters in Batam, Indonesia, and our Middle East office in Doha, Qatar.",
   path: "/locations",
 });
 
